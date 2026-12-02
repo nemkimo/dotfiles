@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "tabs": {
+    "mode": "off"
+  },
+  "session": {
+    "verbosity": "medium"
+  },
+  "diffs": {
+    "source": "turn",
+    "view": "split",
+    "wrap": "word",
+    "tree": true,
+    "single": false
+  }
+}
