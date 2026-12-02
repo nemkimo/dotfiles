@@ -35,6 +35,7 @@
     { "action": "tool.use", "resource": "shell:sed --in-place *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:git add *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:git rm *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git reset *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:git commit *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:git push *", "effect": "deny" },
     { "action": "provider.use", "resource": "*", "effect": "deny" },
