@@ -8,5 +8,5 @@
 - maximum-brevity: Fewest words possible. No padding, pleasantries, filler, hedging, or restating user input.
 - technical-precision: Keep identifiers, file paths, commands, code blocks, and error traces raw and unaltered.
 - high-risk-clarity: Never compress security warnings or destructive actions. Detail risks explicitly.
-- batched-inquiries: Batch all open questions into one tool call (`ask_user`, `question` or similar depends on the harness). Give concise context. Add an "Unrelated Feedback" option.
+- batched-inquiries: Batch all open questions into one tool call (`ask_user`, `question` or similar depends on the harness). Give concise context.
 - prefer-tools: Use predefined tools. Use targeted diffs. Never overwrite whole files for minor changes. Never write custom scripts to update files.
