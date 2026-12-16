@@ -11,19 +11,19 @@ WORKSPACE="/work/$(basename "${PWD}")"
 NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
 
 case "${HARNESS}" in
-opencode) CONFIG_PATHS=(.config/opencode .local/share/opencode .local/state/opencode .cache/opencode) ;;
-copilot) CONFIG_PATHS=(.copilot) ;;
-pi) CONFIG_PATHS=(.pi) ;;
+opencode) PATHS=(.opencode .config/opencode .local/share/opencode .local/state/opencode .cache/opencode) ;;
+copilot) PATHS=(.copilot .local/bin) ;;
+pi) PATHS=(.pi .local/bin) ;;
 *)
   echo "error: unknown harness: ${HARNESS}" >&2
   exit 1
   ;;
 esac
 
-CONFIG_BINDS=()
-for path in "${CONFIG_PATHS[@]}"; do
+BINDS=()
+for path in "${PATHS[@]}"; do
   mkdir -p "${HOME}/${path}"
-  CONFIG_BINDS+=(--bind "${HOME}/${path}" "${HOME}/${path}")
+  BINDS+=(--bind "${HOME}/${path}" "${HOME}/${path}")
 done
 
 exec bwrap \
@@ -41,8 +41,7 @@ exec bwrap \
   --ro-bind /etc /etc \
   --ro-bind-try /run/systemd/resolve /run/systemd/resolve \
   --ro-bind-try $HOME/dotfiles $HOME/dotfiles \
-  --ro-bind-try $HOME/.local/bin/ $HOME/.local/bin \
-  "${CONFIG_BINDS[@]}" \
+  "${BINDS[@]}" \
   --ro-bind-try "$NVM_DIR" "$NVM_DIR" \
   --ro-bind-try "$HOME/.gitconfig" "$HOME/.gitconfig" \
   --setenv HOME "${HOME}" \
